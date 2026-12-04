@@ -5,7 +5,7 @@ import { getUnreadContactCount } from "@/lib/data/contact"
 
 export default async function AdminOverviewPage() {
   const [projects, posts, unreadCount] = await Promise.all([
-    getProjects(),
+    getProjects({ includeHidden: true }),
     getBlogPosts(),
     getUnreadContactCount(),
   ])

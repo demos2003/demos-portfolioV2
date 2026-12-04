@@ -79,7 +79,7 @@ export function ProjectFormDialog({
               defaultValue={project?.technologies.join(", ") ?? ""}
             />
             <p className="text-xs text-muted-foreground">
-              Include a tag like &quot;AI&quot;, &quot;Machine Learning&quot; or &quot;Reinforcement Learning&quot; to list this project under the AI Projects tab. Add &quot;Coming Soon&quot; to show a Coming Soon badge.
+              Include a tag like &quot;AI&quot;, &quot;Machine Learning&quot; or &quot;Reinforcement Learning&quot; to list this project under the AI Projects tab. Add &quot;Coming Soon&quot; to show a Coming Soon badge, or &quot;Hidden&quot; to keep the project off the public site (remove the tag to bring it back).
             </p>
           </div>
 
