@@ -8,7 +8,12 @@ import { ArrowUpRight, ArrowRight } from "lucide-react"
 import { Reveal } from "@/components/motion/reveal"
 import { EASE_PREMIUM } from "@/lib/motion"
 import type { Project } from "@/lib/data/projects"
-import { getProjectCategory, type ProjectCategory } from "@/lib/project-category"
+import {
+  displayTechnologies,
+  getProjectCategory,
+  isComingSoon,
+  type ProjectCategory,
+} from "@/lib/project-category"
 
 const TABS: { id: ProjectCategory; label: string }[] = [
   { id: "regular", label: "Regular Projects" },
@@ -139,9 +144,16 @@ export function ProjectsList({ projects: allProjects, limit }: { projects: Proje
               </div>
 
               <div className="lg:w-1/2 w-full space-y-5">
-                <span className="font-serif text-lg text-signal">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
+                <div className="flex items-center gap-4">
+                  <span className="font-serif text-lg text-signal">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  {isComingSoon(project.technologies) && (
+                    <span className="text-[11px] uppercase tracking-widest text-signal border border-signal/40 px-2.5 py-1">
+                      Coming Soon
+                    </span>
+                  )}
+                </div>
                 <Link href={`/projects/${project.slug}`}>
                   <h3 className="font-serif text-3xl sm:text-4xl text-paper hover:text-signal transition-colors">
                     {project.title}
@@ -149,7 +161,7 @@ export function ProjectsList({ projects: allProjects, limit }: { projects: Proje
                 </Link>
                 <p className="text-paper/60 leading-relaxed max-w-lg">{project.description}</p>
                 <p className="text-xs uppercase tracking-widest text-paper/40">
-                  {project.technologies.join(" / ")}
+                  {displayTechnologies(project.technologies).join(" / ")}
                 </p>
                 <div className="flex items-center gap-6">
                   <Link
@@ -166,7 +178,7 @@ export function ProjectsList({ projects: allProjects, limit }: { projects: Proje
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 text-paper hover:text-signal transition-colors group"
                     >
-                      View Live
+                      {isComingSoon(project.technologies) ? "Visit Site" : "View Live"}
                       <ArrowUpRight className="h-4 w-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                     </a>
                   )}

@@ -3,6 +3,7 @@ import Link from "next/link"
 import { ArrowLeft, ArrowUpRight } from "lucide-react"
 import { Reveal } from "@/components/motion/reveal"
 import type { Project } from "@/lib/data/projects"
+import { displayTechnologies, isComingSoon } from "@/lib/project-category"
 
 function CaseStudySection({ label, content }: { label: string; content: string | null }) {
   if (!content) return null
@@ -31,7 +32,12 @@ export function ProjectCaseStudy({ project }: { project: Project }) {
               All Projects
             </Link>
 
-            <h1 className="mt-8 font-serif text-4xl sm:text-6xl text-paper">{project.title}</h1>
+            {isComingSoon(project.technologies) && (
+              <span className="mt-8 inline-block text-[11px] uppercase tracking-widest text-signal border border-signal/40 px-2.5 py-1">
+                Coming Soon
+              </span>
+            )}
+            <h1 className="mt-6 font-serif text-4xl sm:text-6xl text-paper">{project.title}</h1>
             <p className="mt-6 text-paper/60 leading-relaxed max-w-2xl">{project.description}</p>
 
             <div className="mt-8 flex flex-wrap items-center gap-x-10 gap-y-4">
@@ -41,10 +47,10 @@ export function ProjectCaseStudy({ project }: { project: Project }) {
                   <span className="text-paper/80">{project.timeline}</span>
                 </div>
               )}
-              {project.technologies.length > 0 && (
+              {displayTechnologies(project.technologies).length > 0 && (
                 <div>
                   <span className="block text-xs uppercase tracking-widest text-paper/40">Technologies</span>
-                  <span className="text-paper/80">{project.technologies.join(" / ")}</span>
+                  <span className="text-paper/80">{displayTechnologies(project.technologies).join(" / ")}</span>
                 </div>
               )}
               {project.liveUrl && (
@@ -54,7 +60,7 @@ export function ProjectCaseStudy({ project }: { project: Project }) {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 text-paper hover:text-signal transition-colors group"
                 >
-                  View Live
+                  {isComingSoon(project.technologies) ? "Visit Site" : "View Live"}
                   <ArrowUpRight className="h-4 w-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                 </a>
               )}

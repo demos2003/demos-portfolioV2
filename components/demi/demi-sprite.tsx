@@ -1,5 +1,6 @@
 "use client"
 
+import { useEffect, useState } from "react"
 import { motion, type MotionValue } from "framer-motion"
 
 export type DemiMood =
@@ -20,6 +21,19 @@ const SHADE = "#D95A2B"
 const NIGHT = "#3B4A7A"
 
 const fillBox = { transformBox: "fill-box", transformOrigin: "center" } as const
+
+const SANTA_RED = "#D8312F"
+
+// Demi wears a Santa hat from 1 Dec to 6 Jan. Checked after mount so the
+// server-rendered markup and the first client render always match.
+function useFestive() {
+  const [festive, setFestive] = useState(false)
+  useEffect(() => {
+    const now = new Date()
+    setFestive(now.getMonth() === 11 || (now.getMonth() === 0 && now.getDate() <= 6))
+  }, [])
+  return festive
+}
 
 function Eyes({ mood }: { mood: DemiMood }) {
   const stroke = { stroke: INK, strokeWidth: 2.6, strokeLinecap: "round", fill: "none" } as const
@@ -130,6 +144,7 @@ export function DemiSprite({
 }) {
   const asleep = mood === "sleeping"
   const tucked = asleep && night
+  const santaHat = useFestive() && !tucked
 
   return (
     <div className="relative h-full w-full select-none">
@@ -155,8 +170,8 @@ export function DemiSprite({
         <ellipse cx={36} cy={90} rx={9} ry={5} fill={SHADE} />
         <ellipse cx={64} cy={90} rx={9} ry={5} fill={SHADE} />
 
-        {/* antenna, tucked away under the nightcap */}
-        {!tucked && (
+        {/* antenna, tucked away under the nightcap or the Santa hat */}
+        {!tucked && !santaHat && (
           <>
             <path d="M50 16 Q47 7 54 5" stroke={SHADE} strokeWidth={3} strokeLinecap="round" fill="none" />
             <motion.circle
@@ -189,6 +204,25 @@ export function DemiSprite({
           <circle cx={73} cy={60} r={4.6} fill="#FF4D6D" opacity={mood === "love" ? 0.6 : 0.32} />
           <Mouth mood={mood} />
         </motion.g>
+
+        {santaHat && (
+          <g>
+            {/* floppy red cone, tip flopping to the right */}
+            <path d="M25 31 C27 13 43 3 60 4 C71 5 78 11 80 20 L76 30 Q50 20 25 31Z" fill={SANTA_RED} />
+            {/* fluffy white band hugging the head */}
+            <path d="M21 33 Q50 18 79 32 L78 39 Q50 26 22 40Z" fill={PAPER} />
+            {/* pompom takes over the antenna's thinking pulse */}
+            <motion.circle
+              cx={81}
+              cy={22}
+              r={5.2}
+              fill={PAPER}
+              animate={mood === "thinking" ? { opacity: [1, 0.4, 1], scale: [1, 1.3, 1] } : { opacity: 1, scale: 1 }}
+              transition={{ duration: 0.8, repeat: mood === "thinking" ? Infinity : 0 }}
+              style={fillBox}
+            />
+          </g>
+        )}
 
         {tucked && (
           <>
