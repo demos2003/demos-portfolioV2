@@ -12,7 +12,7 @@ export function Projects({ projects }: { projects: Project[] }) {
           <span className="text-sm text-signal tracking-wide">Selected Work</span>
         </Reveal>
 
-        <ProjectsList projects={projects} limit={3} />
+        <ProjectsList projects={projects} limit={4} />
       </div>
     </section>
   )

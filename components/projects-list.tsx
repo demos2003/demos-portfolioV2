@@ -16,7 +16,7 @@ import {
 } from "@/lib/project-category"
 
 const TABS: { id: ProjectCategory; label: string }[] = [
-  { id: "regular", label: "Regular Projects" },
+  { id: "regular", label: "Projects" },
   { id: "ai", label: "AI Projects" },
 ]
 
@@ -140,20 +140,18 @@ export function ProjectsList({ projects: allProjects, limit }: { projects: Proje
                       className="object-cover"
                     />
                   </motion.div>
+                  {isComingSoon(project.technologies) && (
+                    <span className="absolute top-3 right-3 rounded-full bg-ink/80 backdrop-blur-sm border border-signal/50 text-signal text-[11px] uppercase tracking-widest px-3 py-1">
+                      Coming Soon
+                    </span>
+                  )}
                 </Link>
               </div>
 
               <div className="lg:w-1/2 w-full space-y-5">
-                <div className="flex items-center gap-4">
-                  <span className="font-serif text-lg text-signal">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  {isComingSoon(project.technologies) && (
-                    <span className="text-[11px] uppercase tracking-widest text-signal border border-signal/40 px-2.5 py-1">
-                      Coming Soon
-                    </span>
-                  )}
-                </div>
+                <span className="font-serif text-lg text-signal">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
                 <Link href={`/projects/${project.slug}`}>
                   <h3 className="font-serif text-3xl sm:text-4xl text-paper hover:text-signal transition-colors">
                     {project.title}

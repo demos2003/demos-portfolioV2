@@ -32,12 +32,7 @@ export function ProjectCaseStudy({ project }: { project: Project }) {
               All Projects
             </Link>
 
-            {isComingSoon(project.technologies) && (
-              <span className="mt-8 inline-block text-[11px] uppercase tracking-widest text-signal border border-signal/40 px-2.5 py-1">
-                Coming Soon
-              </span>
-            )}
-            <h1 className="mt-6 font-serif text-4xl sm:text-6xl text-paper">{project.title}</h1>
+            <h1 className="mt-8 font-serif text-4xl sm:text-6xl text-paper">{project.title}</h1>
             <p className="mt-6 text-paper/60 leading-relaxed max-w-2xl">{project.description}</p>
 
             <div className="mt-8 flex flex-wrap items-center gap-x-10 gap-y-4">
@@ -78,6 +73,11 @@ export function ProjectCaseStudy({ project }: { project: Project }) {
             className="object-cover"
             priority
           />
+          {isComingSoon(project.technologies) && (
+            <span className="absolute top-4 right-4 rounded-full bg-ink/80 backdrop-blur-sm border border-signal/50 text-signal text-[11px] uppercase tracking-widest px-3 py-1">
+              Coming Soon
+            </span>
+          )}
         </div>
       </Reveal>
 
