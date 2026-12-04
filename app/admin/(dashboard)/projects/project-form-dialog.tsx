@@ -78,6 +78,9 @@ export function ProjectFormDialog({
               placeholder="Next.js, TypeScript, Tailwind"
               defaultValue={project?.technologies.join(", ") ?? ""}
             />
+            <p className="text-xs text-muted-foreground">
+              Include a tag like &quot;AI&quot;, &quot;Machine Learning&quot; or &quot;Reinforcement Learning&quot; to list this project under the AI Projects tab.
+            </p>
           </div>
 
           <div className="space-y-2">
