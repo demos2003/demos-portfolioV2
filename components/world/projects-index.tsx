@@ -9,6 +9,7 @@ import { Demi } from "@/components/demi/demi"
 import { SceneLayer } from "./scene-layer"
 import { Header } from "./world"
 import type { Project } from "@/lib/data/projects"
+import { optimizeImage } from "./optimize-image"
 
 // A card that leans toward the pointer. Skipped entirely under reduced motion.
 function TiltCard({ project, index }: { project: Project; index: number }) {
@@ -46,7 +47,7 @@ function TiltCard({ project, index }: { project: Project; index: number }) {
         <Link href={`/projects/${project.slug}`} className="ring-media" aria-label={`${project.title} case study`}>
           {project.imageUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={project.imageUrl} alt="" loading="lazy" draggable={false} />
+            <img src={optimizeImage(project.imageUrl) ?? undefined} alt="" loading="lazy" decoding="async" draggable={false} />
           ) : (
             <div className="ring-media-empty font-display">{project.title}</div>
           )}

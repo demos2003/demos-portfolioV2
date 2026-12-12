@@ -29,7 +29,7 @@ const NAV = [
   { href: "#contact", label: "Contact" },
 ]
 
-function Rise({
+export function Rise({
   children,
   className = "",
   delay = 0,

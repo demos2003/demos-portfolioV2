@@ -607,3 +607,164 @@
 .idx-back:hover {
   color: var(--signal-hover);
 }
+
+/* Case study */
+.cs-hero {
+  padding: 9rem 0 3rem;
+}
+.cs-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  color: color-mix(in srgb, var(--paper) 65%, transparent);
+  margin-bottom: 2rem;
+  transition: color 0.2s;
+}
+.cs-back:hover {
+  color: var(--paper);
+}
+.cs-title {
+  font-size: clamp(3rem, 9.5vw, 8.5rem);
+  line-height: 0.92;
+  max-width: 16ch;
+  text-wrap: balance;
+}
+.cs-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem 4rem;
+  margin-top: 2.5rem;
+}
+.cs-meta dt {
+  font-size: 0.8rem;
+  color: color-mix(in srgb, var(--paper) 60%, transparent);
+  margin-bottom: 0.5rem;
+}
+.cs-meta dd {
+  color: var(--paper);
+}
+.cs-tech {
+  margin-top: 0;
+}
+.cs-live {
+  margin-top: 2.5rem;
+}
+.cs-cover-wrap {
+  perspective: 1400px;
+  padding-block: 2rem 4rem;
+}
+.cs-cover {
+  border: 1px solid color-mix(in srgb, var(--paper) 18%, transparent);
+  background: #1b1b1b;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  transform-origin: 50% 100%;
+}
+.cs-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.cs-block {
+  padding-block: clamp(3.5rem, 8vw, 6rem);
+  border-top: 1px solid color-mix(in srgb, var(--paper) 14%, transparent);
+}
+.cs-block-grid {
+  display: grid;
+  gap: 1.5rem 4rem;
+  align-items: start;
+}
+@media (min-width: 900px) {
+  .cs-block-grid {
+    grid-template-columns: 0.8fr 1.2fr;
+  }
+  .cs-label {
+    position: sticky;
+    top: 7rem;
+  }
+}
+.cs-label {
+  font-size: clamp(2.4rem, 6vw, 4.5rem);
+  line-height: 0.95;
+}
+.cs-text {
+  white-space: pre-line;
+  font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+  line-height: 1.7;
+  color: color-mix(in srgb, var(--paper) 78%, transparent);
+  max-width: 62ch;
+  text-wrap: pretty;
+  background: color-mix(in srgb, var(--ink) 55%, transparent);
+  padding: 1rem 1.25rem;
+  margin: -1rem -1.25rem;
+}
+.cs-gallery {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+@media (min-width: 720px) {
+  .cs-gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+.cs-shot {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--paper) 16%, transparent);
+  background: #1b1b1b;
+}
+.cs-shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.cs-shot:hover img {
+  transform: scale(1.04);
+}
+.cs-next {
+  padding-block: clamp(5rem, 12vw, 9rem);
+  border-top: 1px solid color-mix(in srgb, var(--paper) 14%, transparent);
+}
+.cs-next-link {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+}
+.cs-next-label {
+  grid-column: 1 / -1;
+  font-size: 0.9rem;
+  color: color-mix(in srgb, var(--paper) 60%, transparent);
+}
+.cs-next-title {
+  font-size: clamp(2.4rem, 8vw, 6.5rem);
+  line-height: 0.95;
+  transition: color 0.3s;
+  text-wrap: balance;
+}
+.cs-next-arrow {
+  color: var(--signal);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.cs-next-link:hover .cs-next-title {
+  color: var(--signal);
+}
+.cs-next-link:hover .cs-next-arrow {
+  transform: translateX(8px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .cs-shot img,
+  .cs-next-arrow {
+    transition: none;
+  }
+}
+
+/* The shared footer's copyright line is paper at 40%, below AA on ink. */
+.world footer .text-paper\/40 {
+  color: color-mix(in srgb, var(--paper) 65%, transparent);
+}

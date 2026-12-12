@@ -27,7 +27,12 @@ function hasWebGL() {
   }
 }
 
-export function SceneLayer() {
+// Each anchor pairs a section element id with the scene pose index it maps to.
+export type Anchor = [id: string, pose: number]
+const DEFAULT_ANCHORS: Anchor[] = STAGES.map((id, i) => [id, i])
+
+export function SceneLayer({ anchors = DEFAULT_ANCHORS }: { anchors?: Anchor[] }) {
+  const anchorKey = JSON.stringify(anchors)
   const [ready, setReady] = useState(false)
 
   useEffect(() => {
@@ -41,18 +46,22 @@ export function SceneLayer() {
       frame = 0
       const vh = window.innerHeight
       const center = window.scrollY + vh * 0.5
-      const mids = STAGES.map((id) => {
+      const list: Anchor[] = JSON.parse(anchorKey)
+      const mids = list.map(([id]) => {
         const el = document.getElementById(id)
         if (!el) return null
         const r = el.getBoundingClientRect()
         return window.scrollY + r.top + r.height / 2
       })
-      let stage = 0
+      let stage = list[0]?.[1] ?? 0
       for (let i = 0; i < mids.length - 1; i++) {
         const a = mids[i]
         const b = mids[i + 1]
         if (a == null || b == null) continue
-        if (center >= a) stage = i + Math.min(1, (center - a) / Math.max(1, b - a))
+        if (center >= a) {
+          const t = Math.min(1, (center - a) / Math.max(1, b - a))
+          stage = list[i][1] + (list[i + 1][1] - list[i][1]) * t
+        }
       }
       world.stage = stage
       const max = document.documentElement.scrollHeight - vh
@@ -84,7 +93,7 @@ export function SceneLayer() {
       window.clearTimeout(settle)
       if (frame) cancelAnimationFrame(frame)
     }
-  }, [])
+  }, [anchorKey])
 
   return (
     <div aria-hidden="true" className="world-canvas">

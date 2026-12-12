@@ -11,6 +11,7 @@ import {
 } from "framer-motion"
 import { ArrowUpRight } from "lucide-react"
 import type { Project } from "@/lib/data/projects"
+import { optimizeImage } from "./optimize-image"
 
 const STEP = 60 // degrees between plates
 const RADIUS = 760 // px, ring radius
@@ -45,7 +46,7 @@ function Plate({
         <div className="ring-media">
           {project.imageUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={project.imageUrl} alt="" loading="lazy" draggable={false} />
+            <img src={optimizeImage(project.imageUrl) ?? undefined} alt="" loading="eager" decoding="async" draggable={false} />
           ) : (
             <div className="ring-media-empty font-display">{project.title}</div>
           )}
@@ -91,7 +92,7 @@ export function ProjectRing({ projects: all }: { projects: Project[] }) {
               <Link key={p.id} href={`/projects/${p.slug}`} className="ring-card ring-card-flat">
                 <div className="ring-media">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  {p.imageUrl && <img src={p.imageUrl} alt="" loading="lazy" />}
+                  {p.imageUrl && <img src={optimizeImage(p.imageUrl) ?? undefined} alt="" loading="lazy" />}
                 </div>
                 <div className="ring-meta">
                   <h3 className="font-display ring-title">{p.title}</h3>
