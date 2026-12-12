@@ -1,9 +1,6 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
-import { Navigation } from "@/components/navigation"
-import { Footer } from "@/components/footer"
-import { Demi } from "@/components/demi/demi"
-import { ProjectCaseStudy } from "@/components/project-case-study"
+import { CaseStudy } from "@/components/world/case-study"
 import { getProjectBySlug, getProjects } from "@/lib/data/projects"
 
 export async function generateStaticParams() {
@@ -35,20 +32,16 @@ export default async function ProjectPage({
   params: Promise<{ slug: string }>
 }) {
   const { slug } = await params
-  const project = await getProjectBySlug(slug)
+  const [project, projects] = await Promise.all([getProjectBySlug(slug), getProjects()])
 
   if (!project) {
     notFound()
   }
 
-  return (
-    <div className="min-h-screen bg-ink text-paper">
-      <Navigation />
-      <main>
-        <ProjectCaseStudy project={project} />
-      </main>
-      <Footer />
-      <Demi />
-    </div>
-  )
+  // The next project in display order, wrapping around; none if this is the only one.
+  const others = projects.filter((p) => p.slug)
+  const index = others.findIndex((p) => p.slug === project.slug)
+  const next = others.length > 1 ? others[(index + 1) % others.length] : null
+
+  return <CaseStudy project={project} next={next} />
 }
