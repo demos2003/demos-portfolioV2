@@ -1,5 +1,6 @@
 import { getSupabaseServerClient } from "@/lib/supabase/server"
 import { slugify } from "@/lib/utils"
+import { isHidden } from "@/lib/project-category"
 
 export type Project = {
   id: string
@@ -53,7 +54,8 @@ function mapRow(row: any): Project {
   }
 }
 
-export async function getProjects(): Promise<Project[]> {
+// Projects tagged "Hidden" are left out unless the admin asks for them.
+export async function getProjects({ includeHidden = false }: { includeHidden?: boolean } = {}): Promise<Project[]> {
   const supabase = getSupabaseServerClient()
   const { data, error } = await supabase
     .from("projects")
@@ -61,7 +63,8 @@ export async function getProjects(): Promise<Project[]> {
     .order("display_order", { ascending: true })
 
   if (error) throw error
-  return (data ?? []).map(mapRow)
+  const projects = (data ?? []).map(mapRow)
+  return includeHidden ? projects : projects.filter((p) => !isHidden(p.technologies))
 }
 
 export async function getProjectBySlug(slug: string): Promise<Project | null> {
@@ -73,7 +76,8 @@ export async function getProjectBySlug(slug: string): Promise<Project | null> {
     .maybeSingle()
 
   if (error) throw error
-  return data ? mapRow(data) : null
+  const project = data ? mapRow(data) : null
+  return project && !isHidden(project.technologies) ? project : null
 }
 
 export async function createProject(input: ProjectInput) {

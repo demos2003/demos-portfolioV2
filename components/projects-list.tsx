@@ -8,13 +8,39 @@ import { ArrowUpRight, ArrowRight } from "lucide-react"
 import { Reveal } from "@/components/motion/reveal"
 import { EASE_PREMIUM } from "@/lib/motion"
 import type { Project } from "@/lib/data/projects"
+import {
+  displayTechnologies,
+  getProjectCategory,
+  isComingSoon,
+  type ProjectCategory,
+} from "@/lib/project-category"
 
-export function ProjectsList({ projects, limit }: { projects: Project[]; limit?: number }) {
+const TABS: { id: ProjectCategory; label: string }[] = [
+  { id: "regular", label: "Projects" },
+  { id: "ai", label: "AI Projects" },
+]
+
+export function ProjectsList({ projects: allProjects, limit }: { projects: Project[]; limit?: number }) {
   const imageRefs = useRef<(HTMLAnchorElement | null)[]>([])
   const [activeIndex, setActiveIndex] = useState(0)
   const [expanded, setExpanded] = useState(false)
+  const [tab, setTab] = useState<ProjectCategory>("regular")
   const ticking = useRef(false)
   const reduceMotion = useReducedMotion()
+
+  const counts = {
+    regular: allProjects.filter((p) => getProjectCategory(p.technologies) === "regular").length,
+    ai: allProjects.filter((p) => getProjectCategory(p.technologies) === "ai").length,
+  }
+  const projects = allProjects.filter((p) => getProjectCategory(p.technologies) === tab)
+
+  function selectTab(next: ProjectCategory) {
+    if (next === tab) return
+    imageRefs.current = []
+    setActiveIndex(0)
+    setExpanded(false)
+    setTab(next)
+  }
 
   const hasMore = limit !== undefined && projects.length > limit
   const visibleProjects = limit !== undefined && !expanded ? projects.slice(0, limit) : projects
@@ -54,11 +80,33 @@ export function ProjectsList({ projects, limit }: { projects: Project[]; limit?:
       window.removeEventListener("scroll", onScrollOrResize)
       window.removeEventListener("resize", onScrollOrResize)
     }
-  }, [visibleProjects.length])
+  }, [visibleProjects.length, tab])
 
   return (
     <div>
-      <div className="mt-14 space-y-24 sm:space-y-32">
+      {counts.ai > 0 && counts.regular > 0 && (
+        <div role="tablist" aria-label="Project categories" className="mt-10 flex gap-8 border-b border-paper/10">
+          {TABS.map((t) => (
+            <button
+              key={t.id}
+              type="button"
+              role="tab"
+              aria-selected={tab === t.id}
+              onClick={() => selectTab(t.id)}
+              className={`-mb-px pb-4 text-sm tracking-wide border-b-2 transition-colors ${
+                tab === t.id
+                  ? "border-signal text-paper"
+                  : "border-transparent text-paper/50 hover:text-paper"
+              }`}
+            >
+              {t.label}
+              <span className="ml-2 text-xs text-paper/40">{counts[t.id]}</span>
+            </button>
+          ))}
+        </div>
+      )}
+
+      <div key={tab} className="mt-14 space-y-24 sm:space-y-32">
         {visibleProjects.map((project, index) => (
           <Reveal key={project.id}>
             <div
@@ -92,6 +140,11 @@ export function ProjectsList({ projects, limit }: { projects: Project[]; limit?:
                       className="object-cover"
                     />
                   </motion.div>
+                  {isComingSoon(project.technologies) && (
+                    <span className="absolute top-3 right-3 rounded-full bg-ink/80 backdrop-blur-sm border border-signal/50 text-signal text-[11px] uppercase tracking-widest px-3 py-1">
+                      Coming Soon
+                    </span>
+                  )}
                 </Link>
               </div>
 
@@ -106,7 +159,7 @@ export function ProjectsList({ projects, limit }: { projects: Project[]; limit?:
                 </Link>
                 <p className="text-paper/60 leading-relaxed max-w-lg">{project.description}</p>
                 <p className="text-xs uppercase tracking-widest text-paper/40">
-                  {project.technologies.join(" / ")}
+                  {displayTechnologies(project.technologies).join(" / ")}
                 </p>
                 <div className="flex items-center gap-6">
                   <Link
@@ -123,7 +176,7 @@ export function ProjectsList({ projects, limit }: { projects: Project[]; limit?:
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 text-paper hover:text-signal transition-colors group"
                     >
-                      View Live
+                      {isComingSoon(project.technologies) ? "Visit Site" : "View Live"}
                       <ArrowUpRight className="h-4 w-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                     </a>
                   )}

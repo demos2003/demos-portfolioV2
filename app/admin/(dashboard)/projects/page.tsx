@@ -7,7 +7,7 @@ import { ProjectFormDialog } from "./project-form-dialog"
 import { ProjectDeleteButton } from "./project-delete-button"
 
 export default async function AdminProjectsPage() {
-  const projects = await getProjects()
+  const projects = await getProjects({ includeHidden: true })
 
   return (
     <div className="space-y-6">

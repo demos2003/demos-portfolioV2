@@ -206,21 +206,39 @@ export function DemiSprite({
         </motion.g>
 
         {santaHat && (
-          <g>
-            {/* floppy red cone, tip flopping to the right */}
-            <path d="M25 31 C27 13 43 3 60 4 C71 5 78 11 80 20 L76 30 Q50 20 25 31Z" fill={SANTA_RED} />
-            {/* fluffy white band hugging the head */}
-            <path d="M21 33 Q50 18 79 32 L78 39 Q50 26 22 40Z" fill={PAPER} />
-            {/* pompom takes over the antenna's thinking pulse */}
-            <motion.circle
-              cx={81}
-              cy={22}
-              r={5.2}
+          <g transform="translate(0 -3)">
+            <defs>
+              <linearGradient id="demi-santa-velvet" x1="0.1" y1="0" x2="0.9" y2="1">
+                <stop offset="0" stopColor="#EE4A42" />
+                <stop offset="0.55" stopColor="#D32F2F" />
+                <stop offset="1" stopColor="#A8212A" />
+              </linearGradient>
+            </defs>
+            {/* tall velvet cone */}
+            <path d="M19 36 C14 14 31 -3 52 0 C71 3 83 18 82 36 Z" fill="url(#demi-santa-velvet)" />
+            {/* the tip flops over to the left, ending in the pompom */}
+            <path d="M47 1 C26 -3 8 12 5 39 L17 40 C19 23 31 14 49 13 Z" fill="#C42B30" />
+            <path d="M49 13 C31 14 19 23 17 40" stroke="#8F1A22" strokeWidth={1.6} strokeLinecap="round" fill="none" opacity={0.55} />
+            {/* soft highlight along the velvet */}
+            <path d="M63 7 C73 11 78 20 79 30" stroke="#FFFFFF" strokeWidth={3} strokeLinecap="round" fill="none" opacity={0.22} />
+            {/* thick fluffy white band */}
+            <path
+              d="M13 40 C11 29 21 25 31 27 Q50 22 69 27 C79 25 89 29 87 40 C87 48 79 49 71 47 Q50 43 29 47 C21 49 13 48 13 40Z"
               fill={PAPER}
-              animate={mood === "thinking" ? { opacity: [1, 0.4, 1], scale: [1, 1.3, 1] } : { opacity: 1, scale: 1 }}
+            />
+            <path d="M22 47 Q50 43 78 47" stroke="#D9D2C6" strokeWidth={2.4} strokeLinecap="round" fill="none" opacity={0.8} />
+            <circle cx={15} cy={41} r={5} fill={PAPER} />
+            <circle cx={85} cy={41} r={5} fill={PAPER} />
+            {/* big pompom, which also takes over the antenna's thinking pulse */}
+            <motion.g
+              animate={mood === "thinking" ? { opacity: [1, 0.45, 1], scale: [1, 1.2, 1] } : { opacity: 1, scale: 1 }}
               transition={{ duration: 0.8, repeat: mood === "thinking" ? Infinity : 0 }}
               style={fillBox}
-            />
+            >
+              <circle cx={11} cy={43} r={8.5} fill={PAPER} />
+              <circle cx={13} cy={46} r={5} fill="#E4DDD1" opacity={0.7} />
+              <circle cx={8.5} cy={40} r={3} fill="#FFFFFF" opacity={0.9} />
+            </motion.g>
           </g>
         )}
 
