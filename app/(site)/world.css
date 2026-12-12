@@ -344,7 +344,7 @@
 }
 .post-meta {
   grid-column: 1;
-  font-size: 0.85rem;
+  font-size: 0.95rem;
   color: color-mix(in srgb, var(--paper) 55%, transparent);
 }
 .post-arrow {
@@ -457,7 +457,7 @@
   line-height: 1;
 }
 .ring-desc {
-  font-size: 0.875rem;
+  font-size: 1rem;
   line-height: 1.5;
   color: color-mix(in srgb, var(--paper) 65%, transparent);
   display: -webkit-box;
@@ -474,7 +474,7 @@
   margin-top: auto;
 }
 .ring-tech li {
-  font-size: 0.72rem;
+  font-size: 0.9rem;
   padding: 0.15rem 0.5rem;
   border: 1px solid color-mix(in srgb, var(--paper) 20%, transparent);
   color: color-mix(in srgb, var(--paper) 75%, transparent);
@@ -483,12 +483,12 @@
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  font-size: 0.85rem;
+  font-size: 0.95rem;
   color: var(--signal);
 }
 .ring-hint {
   text-align: center;
-  font-size: 0.8rem;
+  font-size: 0.9rem;
   color: color-mix(in srgb, var(--paper) 50%, transparent);
 }
 @media (max-width: 640px) {
@@ -644,7 +644,7 @@
   margin-top: 2.5rem;
 }
 .cs-meta dt {
-  font-size: 0.8rem;
+  font-size: 0.9rem;
   color: color-mix(in srgb, var(--paper) 60%, transparent);
   margin-bottom: 0.5rem;
 }
@@ -794,7 +794,7 @@
   border-radius: 999px;
   background: color-mix(in srgb, var(--ink) 85%, transparent);
   color: var(--signal);
-  font-size: 0.7rem;
+  font-size: 0.86rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   padding: 0.25rem 0.75rem;
@@ -820,7 +820,7 @@
 }
 .idx-tab span {
   margin-left: 0.5rem;
-  font-size: 0.8rem;
+  font-size: 0.9rem;
   color: color-mix(in srgb, var(--paper) 55%, transparent);
 }
 .idx-tab:hover {
@@ -829,4 +829,40 @@
 .idx-tab[aria-selected='true'] {
   color: var(--paper);
   border-bottom-color: var(--signal);
+}
+
+/* Texture: film grain and an edge vignette. Both sit behind the content layer
+   (z-index 10), so body text stays on clean ink panels. */
+.world::before {
+  /* film grain: tiled noise tinted to paper, only the brighter specks survive */
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.96  0 0 0 0 0.94  0 0 0 0 0.92  0 0 0 1.7 -0.75'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 240px 240px;
+  opacity: 0.16;
+}
+.world::after {
+  /* edge darkening so the knot's glow falls off instead of ending at the frame */
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(120% 95% at 50% 45%, transparent 55%, color-mix(in srgb, var(--ink) 70%, transparent) 100%);
+}
+@media (prefers-reduced-motion: reduce), print {
+  .world::before {
+    opacity: 0.12;
+  }
+}
+
+/* Reused components use text-xs (0.75rem), which is 9.6px at the 80% root size. */
+.world .text-xs {
+  font-size: 0.875rem;
+}
+.world .text-sm {
+  font-size: 0.95rem;
 }

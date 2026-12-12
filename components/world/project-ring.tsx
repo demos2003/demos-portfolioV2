@@ -32,7 +32,7 @@ function Plate({
   // How far this plate is from facing the viewer, as the ring turns.
   const dim = useTransform(spin, (r) => {
     const off = Math.abs(home + r)
-    return `brightness(${Math.max(0.55, 1 - off / (STEP * 2)).toFixed(3)})`
+    return `brightness(${Math.max(0.65, 1 - off / (STEP * 2.4)).toFixed(3)})`
   })
 
   return (
