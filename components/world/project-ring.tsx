@@ -12,9 +12,10 @@ import {
 import { ArrowUpRight } from "lucide-react"
 import type { Project } from "@/lib/data/projects"
 import { optimizeImage } from "./optimize-image"
+import { displayTechnologies, isComingSoon } from "@/lib/project-category"
+import { ComingSoon } from "./coming-soon"
 
 const STEP = 60 // degrees between plates
-const RADIUS = 760 // px, ring radius
 
 function Plate({
   project,
@@ -31,14 +32,14 @@ function Plate({
   // How far this plate is from facing the viewer, as the ring turns.
   const dim = useTransform(spin, (r) => {
     const off = Math.abs(home + r)
-    return `brightness(${Math.max(0.55, 1 - off / (STEP * 2)).toFixed(3)})`
+    return `brightness(${Math.max(0.65, 1 - off / (STEP * 2.4)).toFixed(3)})`
   })
 
   return (
     <motion.div
       className="ring-plate"
       style={{
-        transform: `rotateY(${home}deg) translateZ(${RADIUS}px)`,
+        transform: `rotateY(${home}deg) translateZ(var(--ring-r))`,
         filter: dim,
       }}
     >
@@ -50,12 +51,13 @@ function Plate({
           ) : (
             <div className="ring-media-empty font-display">{project.title}</div>
           )}
+          {isComingSoon(project.technologies) && <ComingSoon />}
         </div>
         <div className="ring-meta">
           <h3 className="font-display ring-title">{project.title}</h3>
           <p className="ring-desc">{project.description}</p>
           <ul className="ring-tech" aria-label="Technologies">
-            {project.technologies.slice(0, 4).map((t) => (
+            {displayTechnologies(project.technologies).slice(0, 4).map((t) => (
               <li key={t}>{t}</li>
             ))}
           </ul>
@@ -118,11 +120,13 @@ export function ProjectRing({ projects: all }: { projects: Project[] }) {
           </div>
         </div>
         <div className="ring-stage">
-          <motion.div className="ring-spin" style={{ rotateY: spin, z: -RADIUS }}>
+          <div className="ring-depth">
+            <motion.div className="ring-spin" style={{ rotateY: spin }}>
             {projects.map((p, i) => (
               <Plate key={p.id} project={p} index={i} count={projects.length} spin={spin} />
             ))}
           </motion.div>
+          </div>
         </div>
         <p className="ring-hint">Scroll to turn the ring</p>
       </div>
