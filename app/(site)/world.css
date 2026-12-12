@@ -4,6 +4,7 @@
   --paper: #f4f0ea;
   --signal: #ff7a45;
   --signal-hover: #ff9466;
+  --ring-r: 47.5rem; /* project ring radius; rem so it scales with the root size */
   position: relative;
   min-height: 100vh;
   background: var(--ink);
@@ -377,8 +378,14 @@
 .ring-stage {
   position: relative;
   height: min(30rem, 54svh);
-  perspective: 1800px;
+  perspective: 112.5rem;
   perspective-origin: 50% 40%;
+}
+.ring-depth {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: translateZ(calc(var(--ring-r) * -1));
 }
 .ring-spin {
   position: absolute;
@@ -767,4 +774,12 @@
 /* The shared footer's copyright line is paper at 40%, below AA on ink. */
 .world footer .text-paper\/40 {
   color: color-mix(in srgb, var(--paper) 65%, transparent);
+}
+
+/* On desktop the site opens at the scale it has at 80% browser zoom: every rem
+   (type, spacing, containers) shrinks to 0.8. Phones keep full size. */
+@media (min-width: 1024px) {
+  html:has(.world) {
+    font-size: 80%;
+  }
 }

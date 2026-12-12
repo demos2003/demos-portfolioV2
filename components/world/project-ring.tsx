@@ -14,7 +14,6 @@ import type { Project } from "@/lib/data/projects"
 import { optimizeImage } from "./optimize-image"
 
 const STEP = 60 // degrees between plates
-const RADIUS = 760 // px, ring radius
 
 function Plate({
   project,
@@ -38,7 +37,7 @@ function Plate({
     <motion.div
       className="ring-plate"
       style={{
-        transform: `rotateY(${home}deg) translateZ(${RADIUS}px)`,
+        transform: `rotateY(${home}deg) translateZ(var(--ring-r))`,
         filter: dim,
       }}
     >
@@ -118,11 +117,13 @@ export function ProjectRing({ projects: all }: { projects: Project[] }) {
           </div>
         </div>
         <div className="ring-stage">
-          <motion.div className="ring-spin" style={{ rotateY: spin, z: -RADIUS }}>
+          <div className="ring-depth">
+            <motion.div className="ring-spin" style={{ rotateY: spin }}>
             {projects.map((p, i) => (
               <Plate key={p.id} project={p} index={i} count={projects.length} spin={spin} />
             ))}
           </motion.div>
+          </div>
         </div>
         <p className="ring-hint">Scroll to turn the ring</p>
       </div>
