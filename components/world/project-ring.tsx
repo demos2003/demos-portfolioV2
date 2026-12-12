@@ -12,6 +12,8 @@ import {
 import { ArrowUpRight } from "lucide-react"
 import type { Project } from "@/lib/data/projects"
 import { optimizeImage } from "./optimize-image"
+import { displayTechnologies, isComingSoon } from "@/lib/project-category"
+import { ComingSoon } from "./coming-soon"
 
 const STEP = 60 // degrees between plates
 
@@ -49,12 +51,13 @@ function Plate({
           ) : (
             <div className="ring-media-empty font-display">{project.title}</div>
           )}
+          {isComingSoon(project.technologies) && <ComingSoon />}
         </div>
         <div className="ring-meta">
           <h3 className="font-display ring-title">{project.title}</h3>
           <p className="ring-desc">{project.description}</p>
           <ul className="ring-tech" aria-label="Technologies">
-            {project.technologies.slice(0, 4).map((t) => (
+            {displayTechnologies(project.technologies).slice(0, 4).map((t) => (
               <li key={t}>{t}</li>
             ))}
           </ul>

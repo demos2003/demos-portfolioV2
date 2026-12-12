@@ -9,11 +9,13 @@ import { Demi } from "@/components/demi/demi"
 import { SceneLayer, type Anchor } from "./scene-layer"
 import { Header, Rise } from "./world"
 import { optimizeImage } from "./optimize-image"
+import { displayTechnologies, isComingSoon } from "@/lib/project-category"
+import { ComingSoon } from "./coming-soon"
 import type { Project } from "@/lib/data/projects"
 
 // The cover starts tipped back and settles flat as it reaches the middle of
 // the screen. Under reduced motion it is simply a framed image.
-function Cover({ src, alt }: { src: string | null; alt: string }) {
+function Cover({ src, alt, comingSoon }: { src: string | null; alt: string; comingSoon: boolean }) {
   const reduce = useReducedMotion()
   const ref = useRef<HTMLDivElement>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "center center"] })
@@ -32,6 +34,7 @@ function Cover({ src, alt }: { src: string | null; alt: string }) {
         ) : (
           <div className="ring-media-empty font-display">{alt}</div>
         )}
+        {comingSoon && <ComingSoon />}
       </motion.div>
     </div>
   )
@@ -87,12 +90,12 @@ export function CaseStudy({ project, next }: { project: Project; next: Project |
                   <dd>{project.timeline}</dd>
                 </div>
               )}
-              {project.technologies.length > 0 && (
+              {displayTechnologies(project.technologies).length > 0 && (
                 <div>
                   <dt>Technologies</dt>
                   <dd>
                     <ul className="ring-tech cs-tech">
-                      {project.technologies.map((t) => (
+                      {displayTechnologies(project.technologies).map((t) => (
                         <li key={t}>{t}</li>
                       ))}
                     </ul>
@@ -103,7 +106,7 @@ export function CaseStudy({ project, next }: { project: Project; next: Project |
 
             {project.liveUrl && (
               <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="btn-signal cs-live">
-                View live
+                {isComingSoon(project.technologies) ? "Visit site" : "View live"}
                 <ArrowUpRight className="h-4 w-4" />
               </a>
             )}
@@ -111,7 +114,7 @@ export function CaseStudy({ project, next }: { project: Project; next: Project |
         </section>
 
         <div className="world-wrap">
-          <Cover src={project.imageUrl} alt={project.title} />
+          <Cover src={project.imageUrl} alt={project.title} comingSoon={isComingSoon(project.technologies)} />
         </div>
 
         {blocks.map((b) => (
