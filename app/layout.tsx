@@ -47,7 +47,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${fraunces.variable} ${inter.variable}`}>
-      <body>
+      {/* Browser extensions (Grammarly, etc.) inject attributes onto <body> before
+          React hydrates; suppress that one-level attribute mismatch warning. */}
+      <body suppressHydrationWarning>
         {children}
         <ToastContainer
           position="top-right"
