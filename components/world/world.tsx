@@ -5,7 +5,6 @@ import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion
 import { ArrowRight, ArrowUpRight, Download, Github, Linkedin, Twitter } from "lucide-react"
 import { Contact } from "@/components/contact"
 import { Footer } from "@/components/footer"
-import { Demi } from "@/components/demi/demi"
 import { SERVICES } from "@/components/services"
 import { STEPS } from "@/components/process"
 import { SceneLayer } from "./scene-layer"
@@ -309,7 +308,6 @@ export function World({
         <Contact contactInfo={contactInfo} />
       </main>
       <Footer />
-      <Demi />
     </div>
   )
 }

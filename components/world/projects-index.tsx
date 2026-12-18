@@ -5,7 +5,6 @@ import { useRef, useState } from "react"
 import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion"
 import { ArrowRight, ArrowUpRight } from "lucide-react"
 import { Footer } from "@/components/footer"
-import { Demi } from "@/components/demi/demi"
 import { SceneLayer } from "./scene-layer"
 import { Header } from "./world"
 import type { Project } from "@/lib/data/projects"
@@ -139,7 +138,6 @@ export function ProjectsIndex({ projects: all }: { projects: Project[] }) {
         </section>
       </main>
       <Footer />
-      <Demi />
     </div>
   )
 }

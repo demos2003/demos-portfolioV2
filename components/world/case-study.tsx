@@ -5,7 +5,6 @@ import { useRef } from "react"
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion"
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react"
 import { Footer } from "@/components/footer"
-import { Demi } from "@/components/demi/demi"
 import { SceneLayer, type Anchor } from "./scene-layer"
 import { Header, Rise } from "./world"
 import { optimizeImage } from "./optimize-image"
@@ -152,7 +151,6 @@ export function CaseStudy({ project, next }: { project: Project; next: Project |
         )}
       </main>
       <Footer />
-      <Demi />
     </div>
   )
 }
