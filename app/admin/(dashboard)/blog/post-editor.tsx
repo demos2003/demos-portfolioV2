@@ -4,7 +4,7 @@ import { useRef, useState, useTransition } from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import ReactMarkdown from "react-markdown"
-import { ArrowLeft, Check, Sparkles, X } from "lucide-react"
+import { ArrowLeft, Check, ImagePlus, Sparkles, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
@@ -40,6 +40,9 @@ export function PostEditor({ post }: { post?: BlogPost }) {
   const [excerpt, setExcerpt] = useState(post?.excerpt ?? "")
   const [content, setContent] = useState(post?.content ?? "")
   const [preview, setPreview] = useState(false)
+  const [imageUrl, setImageUrl] = useState(post?.imageUrl ?? "")
+  const [uploading, setUploading] = useState(false)
+  const [uploadError, setUploadError] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [saved, setSaved] = useState(false)
   const [isPending, startTransition] = useTransition()
@@ -80,6 +83,23 @@ export function PostEditor({ post }: { post?: BlogPost }) {
       setAssistError(e.message)
     } finally {
       setBusy(null)
+    }
+  }
+
+  async function uploadCover(file: File) {
+    setUploading(true)
+    setUploadError(null)
+    try {
+      const body = new FormData()
+      body.set("file", file)
+      const res = await fetch("/admin/api/upload", { method: "POST", body })
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok) throw new Error(data?.error ?? "Upload failed")
+      setImageUrl(data.url)
+    } catch (e: any) {
+      setUploadError(e.message)
+    } finally {
+      setUploading(false)
     }
   }
 
@@ -175,6 +195,45 @@ export function PostEditor({ post }: { post?: BlogPost }) {
           </div>
 
           <div className="space-y-2">
+            <Label htmlFor="imageUrl">Cover image</Label>
+            {imageUrl && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={imageUrl} alt="Cover preview" className="aspect-video w-full max-w-md rounded-md border object-cover" />
+            )}
+            <div className="flex flex-wrap items-center gap-2">
+              <Button type="button" variant="outline" size="sm" disabled={uploading} asChild>
+                <label className="cursor-pointer">
+                  <ImagePlus className="mr-1.5 h-4 w-4" />
+                  {uploading ? "Uploading..." : imageUrl ? "Replace image" : "Upload image"}
+                  <input
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp,image/gif,image/avif"
+                    className="sr-only"
+                    onChange={(e) => {
+                      const f = e.target.files?.[0]
+                      if (f) uploadCover(f)
+                      e.target.value = ""
+                    }}
+                  />
+                </label>
+              </Button>
+              {imageUrl && (
+                <Button type="button" variant="ghost" size="sm" onClick={() => setImageUrl("")}>
+                  Remove
+                </Button>
+              )}
+            </div>
+            <Input
+              id="imageUrl"
+              name="imageUrl"
+              placeholder="...or paste an image URL"
+              value={imageUrl}
+              onChange={(e) => setImageUrl(e.target.value)}
+            />
+            {uploadError && <p className="text-sm text-destructive">{uploadError}</p>}
+          </div>
+
+          <div className="space-y-2">
             <div className="flex items-center justify-between">
               <Label htmlFor="excerpt">Excerpt</Label>
               <Button type="button" size="sm" variant="ghost" disabled={!content.trim() || busy !== null} onClick={suggestExcerpt}>
@@ -200,10 +259,6 @@ export function PostEditor({ post }: { post?: BlogPost }) {
             <div className="space-y-2">
               <Label htmlFor="readTime">Read time</Label>
               <Input id="readTime" name="readTime" placeholder="auto from length" defaultValue={post?.readTime ?? ""} />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="imageUrl">Cover image URL</Label>
-              <Input id="imageUrl" name="imageUrl" placeholder="/images/example.png" defaultValue={post?.imageUrl ?? ""} />
             </div>
             <div className="space-y-2">
               <Label htmlFor="displayOrder">Display order</Label>

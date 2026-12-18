@@ -94,6 +94,9 @@ export async function POST(request: Request) {
     return json({ suggestions })
   } catch (error) {
     console.error("[assist]", error)
+    if (error instanceof Anthropic.AuthenticationError) {
+      return json({ error: "Anthropic rejected the API key. Check ANTHROPIC_API_KEY." }, 502)
+    }
     return json({ error: "The writing assistant failed. Try again." }, 502)
   }
 }
