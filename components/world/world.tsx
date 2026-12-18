@@ -1,5 +1,6 @@
 "use client"
 
+import Link from "next/link"
 import { useRef } from "react"
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion"
 import { ArrowRight, ArrowUpRight, Download, Github, Linkedin, Twitter } from "lucide-react"
@@ -261,16 +262,29 @@ function Writing({ posts }: { posts: BlogPost[] }) {
         <ul className="mt-14 border-t border-paper/15">
           {posts.slice(0, 4).map((p) => (
             <li key={p.id} className="border-b border-paper/15">
-              <a href={p.url} target="_blank" rel="noopener noreferrer" className="post-row">
-                <span className="post-title">{p.title}</span>
-                <span className="post-meta">
-                  {p.postDate} &middot; {p.readTime}
-                </span>
-                <ArrowUpRight className="post-arrow h-5 w-5" aria-hidden="true" />
-              </a>
+              {p.external ? (
+                <a href={p.href} target="_blank" rel="noopener noreferrer" className="post-row">
+                  <span className="post-title">{p.title}</span>
+                  <span className="post-meta">
+                    {p.postDate} &middot; {p.readTime}
+                  </span>
+                  <ArrowUpRight className="post-arrow h-5 w-5" aria-hidden="true" />
+                </a>
+              ) : (
+                <Link href={p.href} className="post-row">
+                  <span className="post-title">{p.title}</span>
+                  <span className="post-meta">
+                    {p.postDate} &middot; {p.readTime}
+                  </span>
+                  <ArrowUpRight className="post-arrow h-5 w-5" aria-hidden="true" />
+                </Link>
+              )}
             </li>
           ))}
         </ul>
+        <Link href="/blog" className="idx-back">
+          All writing <ArrowRight className="h-4 w-4" />
+        </Link>
       </div>
     </section>
   )

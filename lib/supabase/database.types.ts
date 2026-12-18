@@ -50,7 +50,10 @@ export type Database = {
           post_date: string
           read_time: string
           tags: string[]
-          url: string
+          url: string | null
+          slug: string | null
+          content: string
+          published: boolean
           display_order: number
           created_at: string
         }
@@ -62,7 +65,10 @@ export type Database = {
           post_date: string
           read_time: string
           tags?: string[]
-          url: string
+          url?: string | null
+          slug?: string | null
+          content?: string
+          published?: boolean
           display_order?: number
           created_at?: string
         }

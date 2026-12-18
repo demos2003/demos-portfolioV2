@@ -866,3 +866,111 @@
 .world .text-sm {
   font-size: 0.95rem;
 }
+
+/* Blog */
+.post-excerpt {
+  grid-column: 1;
+  max-width: 60ch;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: color-mix(in srgb, var(--paper) 70%, transparent);
+}
+.post-body-wrap {
+  padding-bottom: 6rem;
+}
+.post-cover {
+  width: 100%;
+  max-width: 62rem;
+  border-radius: 0.75rem;
+  margin-bottom: 3rem;
+}
+.prose-post {
+  max-width: 44rem;
+  font-size: clamp(1.1rem, 1.5vw, 1.25rem);
+  line-height: 1.75;
+  color: color-mix(in srgb, var(--paper) 82%, transparent);
+  background: color-mix(in srgb, var(--ink) 55%, transparent);
+}
+.prose-post > * + * {
+  margin-top: 1.4em;
+}
+.prose-post h2,
+.prose-post h3 {
+  font-family: var(--font-display), sans-serif;
+  color: var(--paper);
+  line-height: 1.05;
+  margin-top: 2.4em;
+}
+.prose-post h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+.prose-post h3 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+.prose-post a {
+  color: var(--signal);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.prose-post strong {
+  color: var(--paper);
+}
+.prose-post ul,
+.prose-post ol {
+  padding-left: 1.4em;
+}
+.prose-post ul {
+  list-style: disc;
+}
+.prose-post ol {
+  list-style: decimal;
+}
+.prose-post li + li {
+  margin-top: 0.4em;
+}
+.prose-post blockquote {
+  border-left: 3px solid var(--signal);
+  padding-left: 1.2em;
+  color: var(--paper);
+}
+.prose-post code {
+  font-size: 0.9em;
+  background: color-mix(in srgb, var(--paper) 10%, transparent);
+  padding: 0.1em 0.35em;
+  border-radius: 0.25rem;
+}
+.prose-post pre {
+  overflow-x: auto;
+  background: color-mix(in srgb, var(--paper) 8%, transparent);
+  padding: 1rem 1.25rem;
+  border-radius: 0.5rem;
+  font-size: 0.95rem;
+}
+.prose-post pre code {
+  background: none;
+  padding: 0;
+}
+.prose-post img {
+  border-radius: 0.5rem;
+  max-width: 100%;
+}
+.post-next {
+  display: block;
+  margin-top: 5rem;
+  padding-top: 2rem;
+  border-top: 1px solid color-mix(in srgb, var(--paper) 14%, transparent);
+}
+.post-next span {
+  display: block;
+  font-size: 0.9rem;
+  color: color-mix(in srgb, var(--paper) 60%, transparent);
+  margin-bottom: 0.5rem;
+}
+.post-next strong {
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 400;
+  transition: color 0.2s;
+}
+.post-next:hover strong {
+  color: var(--signal);
+}
