@@ -4,6 +4,7 @@
   --paper: #f4f0ea;
   --signal: #ff7a45;
   --signal-hover: #ff9466;
+  --ring-r: 47.5rem; /* project ring radius; rem so it scales with the root size */
   position: relative;
   min-height: 100vh;
   background: var(--ink);
@@ -343,7 +344,7 @@
 }
 .post-meta {
   grid-column: 1;
-  font-size: 0.85rem;
+  font-size: 0.95rem;
   color: color-mix(in srgb, var(--paper) 55%, transparent);
 }
 .post-arrow {
@@ -377,8 +378,14 @@
 .ring-stage {
   position: relative;
   height: min(30rem, 54svh);
-  perspective: 1800px;
+  perspective: 112.5rem;
   perspective-origin: 50% 40%;
+}
+.ring-depth {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: translateZ(calc(var(--ring-r) * -1));
 }
 .ring-spin {
   position: absolute;
@@ -450,7 +457,7 @@
   line-height: 1;
 }
 .ring-desc {
-  font-size: 0.875rem;
+  font-size: 1rem;
   line-height: 1.5;
   color: color-mix(in srgb, var(--paper) 65%, transparent);
   display: -webkit-box;
@@ -467,7 +474,7 @@
   margin-top: auto;
 }
 .ring-tech li {
-  font-size: 0.72rem;
+  font-size: 0.9rem;
   padding: 0.15rem 0.5rem;
   border: 1px solid color-mix(in srgb, var(--paper) 20%, transparent);
   color: color-mix(in srgb, var(--paper) 75%, transparent);
@@ -476,12 +483,12 @@
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  font-size: 0.85rem;
+  font-size: 0.95rem;
   color: var(--signal);
 }
 .ring-hint {
   text-align: center;
-  font-size: 0.8rem;
+  font-size: 0.9rem;
   color: color-mix(in srgb, var(--paper) 50%, transparent);
 }
 @media (max-width: 640px) {
@@ -637,7 +644,7 @@
   margin-top: 2.5rem;
 }
 .cs-meta dt {
-  font-size: 0.8rem;
+  font-size: 0.9rem;
   color: color-mix(in srgb, var(--paper) 60%, transparent);
   margin-bottom: 0.5rem;
 }
@@ -767,4 +774,203 @@
 /* The shared footer's copyright line is paper at 40%, below AA on ink. */
 .world footer .text-paper\/40 {
   color: color-mix(in srgb, var(--paper) 65%, transparent);
+}
+
+/* On desktop the site opens at the scale it has at 80% browser zoom: every rem
+   (type, spacing, containers) shrinks to 0.8. Phones keep full size. */
+@media (min-width: 1024px) {
+  html:has(.world) {
+    font-size: 80%;
+  }
+}
+
+/* Coming Soon pill on a cover; the parent is position: relative */
+.coming-soon {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  z-index: 2;
+  border: 1px solid color-mix(in srgb, var(--signal) 55%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 85%, transparent);
+  color: var(--signal);
+  font-size: 0.86rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.75rem;
+}
+.cs-cover {
+  position: relative;
+}
+
+/* All-projects tabs */
+.idx-tabs {
+  display: flex;
+  gap: 2rem;
+  margin-bottom: 2.5rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--paper) 16%, transparent);
+}
+.idx-tab {
+  margin-bottom: -1px;
+  padding: 0 0 1rem;
+  border-bottom: 2px solid transparent;
+  color: color-mix(in srgb, var(--paper) 65%, transparent);
+  font-size: 0.95rem;
+  transition: color 0.2s, border-color 0.2s;
+}
+.idx-tab span {
+  margin-left: 0.5rem;
+  font-size: 0.9rem;
+  color: color-mix(in srgb, var(--paper) 55%, transparent);
+}
+.idx-tab:hover {
+  color: var(--paper);
+}
+.idx-tab[aria-selected='true'] {
+  color: var(--paper);
+  border-bottom-color: var(--signal);
+}
+
+/* Texture: film grain and an edge vignette. Both sit behind the content layer
+   (z-index 10), so body text stays on clean ink panels. */
+.world::before {
+  /* film grain: tiled noise tinted to paper, only the brighter specks survive */
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.96  0 0 0 0 0.94  0 0 0 0 0.92  0 0 0 1.7 -0.75'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 240px 240px;
+  opacity: 0.16;
+}
+.world::after {
+  /* edge darkening so the knot's glow falls off instead of ending at the frame */
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(120% 95% at 50% 45%, transparent 55%, color-mix(in srgb, var(--ink) 70%, transparent) 100%);
+}
+@media (prefers-reduced-motion: reduce), print {
+  .world::before {
+    opacity: 0.12;
+  }
+}
+
+/* Reused components use text-xs (0.75rem), which is 9.6px at the 80% root size. */
+.world .text-xs {
+  font-size: 0.875rem;
+}
+.world .text-sm {
+  font-size: 0.95rem;
+}
+
+/* Blog */
+.post-excerpt {
+  grid-column: 1;
+  max-width: 60ch;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: color-mix(in srgb, var(--paper) 70%, transparent);
+}
+.post-body-wrap {
+  padding-bottom: 6rem;
+}
+.post-cover {
+  width: 100%;
+  max-width: 62rem;
+  border-radius: 0.75rem;
+  margin-bottom: 3rem;
+}
+.prose-post {
+  max-width: 44rem;
+  font-size: clamp(1.1rem, 1.5vw, 1.25rem);
+  line-height: 1.75;
+  color: color-mix(in srgb, var(--paper) 82%, transparent);
+  background: color-mix(in srgb, var(--ink) 55%, transparent);
+}
+.prose-post > * + * {
+  margin-top: 1.4em;
+}
+.prose-post h2,
+.prose-post h3 {
+  font-family: var(--font-display), sans-serif;
+  color: var(--paper);
+  line-height: 1.05;
+  margin-top: 2.4em;
+}
+.prose-post h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+.prose-post h3 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+.prose-post a {
+  color: var(--signal);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.prose-post strong {
+  color: var(--paper);
+}
+.prose-post ul,
+.prose-post ol {
+  padding-left: 1.4em;
+}
+.prose-post ul {
+  list-style: disc;
+}
+.prose-post ol {
+  list-style: decimal;
+}
+.prose-post li + li {
+  margin-top: 0.4em;
+}
+.prose-post blockquote {
+  border-left: 3px solid var(--signal);
+  padding-left: 1.2em;
+  color: var(--paper);
+}
+.prose-post code {
+  font-size: 0.9em;
+  background: color-mix(in srgb, var(--paper) 10%, transparent);
+  padding: 0.1em 0.35em;
+  border-radius: 0.25rem;
+}
+.prose-post pre {
+  overflow-x: auto;
+  background: color-mix(in srgb, var(--paper) 8%, transparent);
+  padding: 1rem 1.25rem;
+  border-radius: 0.5rem;
+  font-size: 0.95rem;
+}
+.prose-post pre code {
+  background: none;
+  padding: 0;
+}
+.prose-post img {
+  border-radius: 0.5rem;
+  max-width: 100%;
+}
+.post-next {
+  display: block;
+  margin-top: 5rem;
+  padding-top: 2rem;
+  border-top: 1px solid color-mix(in srgb, var(--paper) 14%, transparent);
+}
+.post-next span {
+  display: block;
+  font-size: 0.9rem;
+  color: color-mix(in srgb, var(--paper) 60%, transparent);
+  margin-bottom: 0.5rem;
+}
+.post-next strong {
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 400;
+  transition: color 0.2s;
+}
+.post-next:hover strong {
+  color: var(--signal);
 }

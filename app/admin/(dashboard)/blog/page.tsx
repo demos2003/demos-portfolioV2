@@ -1,34 +1,32 @@
+import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Plus, Pencil } from "lucide-react"
-import { getBlogPosts } from "@/lib/data/blog"
-import { PostFormDialog } from "./post-form-dialog"
+import { getAllBlogPosts } from "@/lib/data/blog"
 import { PostDeleteButton } from "./post-delete-button"
 
 export default async function AdminBlogPage() {
-  const posts = await getBlogPosts()
+  const posts = await getAllBlogPosts()
 
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-serif">Blog Posts</h1>
-        <PostFormDialog
-          trigger={
-            <Button>
-              <Plus className="mr-2 h-4 w-4" /> Add Post
-            </Button>
-          }
-        />
+        <Button asChild>
+          <Link href="/admin/blog/new">
+            <Plus className="mr-2 h-4 w-4" /> New post
+          </Link>
+        </Button>
       </div>
 
       <Table>
         <TableHeader>
           <TableRow>
             <TableHead>Title</TableHead>
-            <TableHead>Tags</TableHead>
+            <TableHead>Status</TableHead>
+            <TableHead>Type</TableHead>
             <TableHead>Date</TableHead>
-            <TableHead>Order</TableHead>
             <TableHead className="text-right">Actions</TableHead>
           </TableRow>
         </TableHeader>
@@ -44,27 +42,18 @@ export default async function AdminBlogPage() {
             <TableRow key={post.id}>
               <TableCell className="font-medium max-w-[300px] truncate">{post.title}</TableCell>
               <TableCell>
-                <div className="flex flex-wrap gap-1">
-                  {post.tags.map((tag) => (
-                    <Badge key={tag} variant="secondary">
-                      {tag}
-                    </Badge>
-                  ))}
-                </div>
+                <Badge variant={post.published ? "default" : "secondary"}>{post.published ? "Published" : "Draft"}</Badge>
               </TableCell>
+              <TableCell>{post.external ? "External link" : "Written here"}</TableCell>
               <TableCell>{post.postDate}</TableCell>
-              <TableCell>{post.displayOrder}</TableCell>
               <TableCell className="text-right">
                 <div className="flex justify-end gap-1">
-                  <PostFormDialog
-                    post={post}
-                    trigger={
-                      <Button variant="ghost" size="icon">
-                        <Pencil className="h-4 w-4" />
-                        <span className="sr-only">Edit</span>
-                      </Button>
-                    }
-                  />
+                  <Button asChild variant="ghost" size="icon">
+                    <Link href={`/admin/blog/${post.id}`}>
+                      <Pencil className="h-4 w-4" />
+                      <span className="sr-only">Edit</span>
+                    </Link>
+                  </Button>
                   <PostDeleteButton id={post.id} title={post.title} />
                 </div>
               </TableCell>

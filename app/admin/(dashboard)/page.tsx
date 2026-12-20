@@ -1,12 +1,12 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { getProjects } from "@/lib/data/projects"
-import { getBlogPosts } from "@/lib/data/blog"
+import { getAllBlogPosts } from "@/lib/data/blog"
 import { getUnreadContactCount } from "@/lib/data/contact"
 
 export default async function AdminOverviewPage() {
   const [projects, posts, unreadCount] = await Promise.all([
     getProjects({ includeHidden: true }),
-    getBlogPosts(),
+    getAllBlogPosts(),
     getUnreadContactCount(),
   ])
 

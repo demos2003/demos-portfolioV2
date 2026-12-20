@@ -30,7 +30,10 @@ create table if not exists blog_posts (
   post_date text not null,
   read_time text not null,
   tags text[] not null default '{}',
-  url text not null,
+  url text,
+  slug text unique,
+  content text not null default '',
+  published boolean not null default true,
   display_order int not null default 0,
   created_at timestamptz not null default now()
 );

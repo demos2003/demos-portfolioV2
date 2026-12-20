@@ -1,15 +1,17 @@
 "use client"
 
 import Link from "next/link"
-import { useRef } from "react"
+import { useRef, useState } from "react"
 import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion"
 import { ArrowRight, ArrowUpRight } from "lucide-react"
 import { Footer } from "@/components/footer"
-import { Demi } from "@/components/demi/demi"
 import { SceneLayer } from "./scene-layer"
 import { Header } from "./world"
 import type { Project } from "@/lib/data/projects"
 import { optimizeImage } from "./optimize-image"
+import { displayTechnologies, getProjectCategory, isComingSoon, type ProjectCategory } from "@/lib/project-category"
+import { ComingSoon } from "./coming-soon"
+
 
 // A card that leans toward the pointer. Skipped entirely under reduced motion.
 function TiltCard({ project, index }: { project: Project; index: number }) {
@@ -51,12 +53,13 @@ function TiltCard({ project, index }: { project: Project; index: number }) {
           ) : (
             <div className="ring-media-empty font-display">{project.title}</div>
           )}
+          {isComingSoon(project.technologies) && <ComingSoon />}
         </Link>
         <div className="ring-meta">
           <h2 className="font-display ring-title">{project.title}</h2>
           <p className="ring-desc">{project.description}</p>
           <ul className="ring-tech" aria-label="Technologies">
-            {project.technologies.slice(0, 5).map((t) => (
+            {displayTechnologies(project.technologies).slice(0, 5).map((t) => (
               <li key={t}>{t}</li>
             ))}
           </ul>
@@ -66,7 +69,7 @@ function TiltCard({ project, index }: { project: Project; index: number }) {
             </Link>
             {project.liveUrl && (
               <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="ring-cta idx-live">
-                View live <ArrowUpRight className="h-4 w-4" />
+                {isComingSoon(project.technologies) ? "Visit site" : "View live"} <ArrowUpRight className="h-4 w-4" />
               </a>
             )}
           </div>
@@ -76,7 +79,21 @@ function TiltCard({ project, index }: { project: Project; index: number }) {
   )
 }
 
-export function ProjectsIndex({ projects }: { projects: Project[] }) {
+const TABS: { id: ProjectCategory; label: string }[] = [
+  { id: "regular", label: "Projects" },
+  { id: "ai", label: "AI Projects" },
+]
+
+export function ProjectsIndex({ projects: all }: { projects: Project[] }) {
+  const [tab, setTab] = useState<ProjectCategory>("regular")
+  const counts = {
+    regular: all.filter((p) => getProjectCategory(p.technologies) === "regular").length,
+    ai: all.filter((p) => getProjectCategory(p.technologies) === "ai").length,
+  }
+  // Tabs only appear when both categories have something in them.
+  const tabbed = counts.regular > 0 && counts.ai > 0
+  const projects = tabbed ? all.filter((p) => getProjectCategory(p.technologies) === tab) : all
+
   return (
     <div className="world">
       <SceneLayer />
@@ -92,7 +109,24 @@ export function ProjectsIndex({ projects }: { projects: Project[] }) {
         </section>
         <section id="about" className="idx-grid-wrap">
           <div className="world-wrap">
-            <div className="idx-grid">
+            {tabbed && (
+              <div role="tablist" aria-label="Project categories" className="idx-tabs">
+                {TABS.map((t) => (
+                  <button
+                    key={t.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={tab === t.id}
+                    onClick={() => setTab(t.id)}
+                    className="idx-tab"
+                  >
+                    {t.label}
+                    <span>{counts[t.id]}</span>
+                  </button>
+                ))}
+              </div>
+            )}
+            <div className="idx-grid" key={tab}>
               {projects.map((p, i) => (
                 <TiltCard key={p.id} project={p} index={i} />
               ))}
@@ -104,7 +138,6 @@ export function ProjectsIndex({ projects }: { projects: Project[] }) {
         </section>
       </main>
       <Footer />
-      <Demi />
     </div>
   )
 }

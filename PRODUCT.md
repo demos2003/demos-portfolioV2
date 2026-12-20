@@ -13,13 +13,13 @@ Two audiences, confirmed: prospective clients (founders and teams hiring a freel
 Personal portfolio of Nasiru Iyidemilade, a full-stack software engineer. It presents services, process, skills, education, selected projects with case studies, blog posts and contact details, and converts visitors into project enquiries or interviews. Success is a visitor reaching a project case study or the contact section and remembering the site.
 
 ## Positioning
-A software engineer whose portfolio is itself a piece of engineering: a live, interactive 3D scene backed by a real CMS (Supabase-driven admin for projects, blog, skills, about) and an embedded AI assistant ("Demi") that answers questions about the work.
+A software engineer whose portfolio is itself a piece of engineering: a live, interactive 3D scene backed by a real CMS (Supabase-driven admin for projects, blog, skills, about).
 
 ## Operating Context
 Next.js 15 App Router, React 19, Tailwind, framer-motion, Supabase content, deployed on Netlify. Existing site lives at `/`; the 3D experience is built at `/3d` so the current site stays intact. Content (projects, blog posts, skills, about stats, education, contact) is read from Supabase via `lib/data/*`.
 
 ## Capabilities and Constraints
-- Reuse the real data functions and the existing Demi assistant; do not duplicate or invent content.
+- Reuse the real data functions; do not duplicate or invent content.
 - 3D via three.js / react-three-fiber, scroll-driven. Must degrade to a static, readable layout for phones, low-power devices and `prefers-reduced-motion`.
 - All text content stays real HTML (selectable, accessible, indexable) on top of the canvas.
 - Existing tokens: ink `#101010`, paper `#F4F0EA`, signal accent; Fraunces serif + Inter sans. The current site never goes light.

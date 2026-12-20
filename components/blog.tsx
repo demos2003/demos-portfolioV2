@@ -16,7 +16,7 @@ export function Blog({ posts: blogPosts }: { posts: BlogPost[] }) {
           {blogPosts.map((post, index) => (
             <Reveal key={post.id} delay={index * 60}>
               <a
-                href={post.url}
+                href={post.href}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-8 py-7"
