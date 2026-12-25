@@ -10,6 +10,7 @@ import { Header, Rise } from "./world"
 import { optimizeImage } from "./optimize-image"
 import { displayTechnologies, isComingSoon } from "@/lib/project-category"
 import { ComingSoon } from "./coming-soon"
+import { BrowserFrame } from "./browser-frame"
 import type { Project } from "@/lib/data/projects"
 
 // The cover starts tipped back and settles flat as it reaches the middle of
@@ -27,13 +28,15 @@ function Cover({ src, alt, comingSoon }: { src: string | null; alt: string; comi
         className="cs-cover"
         style={reduce ? undefined : { rotateX, scale, transformPerspective: 1400 }}
       >
-        {src ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={optimizeImage(src, 1600) ?? undefined} alt={alt} loading="eager" decoding="async" />
-        ) : (
-          <div className="ring-media-empty font-display">{alt}</div>
-        )}
-        {comingSoon && <ComingSoon />}
+        <BrowserFrame address={alt}>
+          {src ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={optimizeImage(src, 1600) ?? undefined} alt={alt} loading="eager" decoding="async" />
+          ) : (
+            <div className="ring-media-empty font-display">{alt}</div>
+          )}
+          {comingSoon && <ComingSoon />}
+        </BrowserFrame>
       </motion.div>
     </div>
   )
@@ -128,8 +131,10 @@ export function CaseStudy({ project, next }: { project: Project; next: Project |
                 {project.galleryImages.map((src, i) => (
                   <Rise key={src} delay={(i % 2) * 0.08}>
                     <div className="cs-shot">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={optimizeImage(src, 1000) ?? undefined} alt={`${project.title} screenshot ${i + 1}`} loading="lazy" decoding="async" />
+                      <BrowserFrame address={project.title}>
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={optimizeImage(src, 1000) ?? undefined} alt={`${project.title} screenshot ${i + 1}`} loading="lazy" decoding="async" />
+                      </BrowserFrame>
                     </div>
                   </Rise>
                 ))}

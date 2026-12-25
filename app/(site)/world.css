@@ -615,6 +615,95 @@
   color: var(--signal-hover);
 }
 
+/* Browser window around case study images */
+.browser {
+  container-type: inline-size;
+  overflow: hidden;
+  border: 1px solid #3a3a3e;
+  border-radius: 12px;
+  background: #1b1b1b;
+}
+.browser-bar {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 24rem) 1fr;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 1rem;
+  background: #242427;
+  color: #9b9aa1;
+}
+.browser-bar svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  flex-shrink: 0;
+}
+.browser-side,
+.browser-dots,
+.browser-nav {
+  display: flex;
+  align-items: center;
+}
+.browser-side {
+  gap: 1rem;
+}
+.browser-dots {
+  gap: 0.5rem;
+}
+.browser-dots i {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: #ff5f57;
+}
+.browser-dots i:nth-child(2) {
+  background: #febc2e;
+}
+.browser-dots i:nth-child(3) {
+  background: #28c840;
+}
+.browser-nav svg:last-child {
+  opacity: 0.4;
+}
+.browser-address {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-width: 0;
+  padding: 0.3rem 0.75rem;
+  border-radius: 6px;
+  background: #343438;
+  color: #d6d5da;
+  font-size: 0.9rem;
+  text-transform: lowercase;
+}
+.browser-address span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.browser-address svg {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+.browser-actions {
+  justify-content: flex-end;
+}
+.browser-view {
+  position: relative;
+  overflow: hidden;
+}
+/* Narrow windows (gallery columns, phones) keep the dots and the address. */
+@container (max-width: 520px) {
+  .browser-bar {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .browser-nav,
+  .browser-actions {
+    display: none;
+  }
+}
+
 /* Case study */
 .cs-hero {
   padding: 9rem 0 3rem;
@@ -662,11 +751,10 @@
   padding-block: 2rem 4rem;
 }
 .cs-cover {
-  border: 1px solid color-mix(in srgb, var(--paper) 18%, transparent);
-  background: #1b1b1b;
-  overflow: hidden;
-  aspect-ratio: 16 / 9;
   transform-origin: 50% 100%;
+}
+.cs-cover .browser-view {
+  aspect-ratio: 16 / 9;
 }
 .cs-cover img {
   width: 100%;
@@ -717,11 +805,8 @@
     grid-template-columns: repeat(2, 1fr);
   }
 }
-.cs-shot {
+.cs-shot .browser-view {
   aspect-ratio: 16 / 10;
-  overflow: hidden;
-  border: 1px solid color-mix(in srgb, var(--paper) 16%, transparent);
-  background: #1b1b1b;
 }
 .cs-shot img {
   width: 100%;
@@ -799,10 +884,6 @@
   text-transform: uppercase;
   padding: 0.25rem 0.75rem;
 }
-.cs-cover {
-  position: relative;
-}
-
 /* All-projects tabs */
 .idx-tabs {
   display: flex;
